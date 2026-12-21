@@ -1,3 +1,8 @@
+/**
+ * @file bit_extractor.h
+ * @brief Declaration of the bit_extractor class for extracting single bits and bit ranges.
+ */
+
 #ifdef BIT_EXTRACTOR_H
 #error Already included
 #else
@@ -6,6 +11,10 @@
 #include <utility>
 #include <cstddef>
 
+/**
+ * @class bit_extractor
+ * @brief Helper class for extracting bits and bit ranges from a 64-bit-capable value.
+ */
 class bit_extractor
 {
     public:
