@@ -4,6 +4,7 @@
 #define BIT_EXTRACTOR_H
 
 #include <utility>
+#include <cstddef>
 
 class bit_extractor
 {
@@ -18,7 +19,11 @@ class bit_extractor
         size_t extract(std::pair<size_t, size_t> const &range) const;
 
     private:
+        static constexpr size_t m_bit_width = 64U;
+
         size_t const m_value;
+
+        static void validate_bit_index(size_t index);
 
     public:
         bit_extractor() = delete;
