@@ -36,7 +36,7 @@ bool bit_extractor::extract(size_t pos) const
 {
     validate_bit_index(pos);
 
-    std::bitset<64> value { m_value };
+    std::bitset<m_bit_width> value { m_value };
 
     return value[pos];
 }
@@ -53,8 +53,8 @@ size_t bit_extractor::extract(size_t from, size_t to) const
     validate_bit_index(from);
     validate_bit_index(to);
 
-    std::bitset<64> result { 0 };
-    std::bitset<64> value { m_value };
+    std::bitset<m_bit_width> result { 0 };
+    std::bitset<m_bit_width> value { m_value };
 
     if (from < to)
     {
